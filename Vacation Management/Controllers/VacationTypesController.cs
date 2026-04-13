@@ -1,0 +1,84 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Vacation_Management.Data;
+using Vacation_Management.Models;
+
+namespace Vacation_Management.Controllers
+{
+    public class VacationTypesController : Controller
+    {
+        private readonly VacationDbContext _context;
+
+        public VacationTypesController(VacationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IActionResult VacationTypes()
+        {
+            return View(_context.VacationTypes.OrderBy(x => x.VacationName).ToList());
+        }
+
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+
+        public IActionResult Create(VacationType model)
+        {
+            if (ModelState.IsValid)
+            {
+                var result = _context.VacationTypes.FirstOrDefault(x => x.VacationName.Contains(model.VacationName.Trim()));
+                if (result == null) { 
+                
+                _context.VacationTypes.Add(model);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(VacationTypes));
+                }
+                ViewBag.ErrorMessage = "Vacation Type already exists.";
+            }
+            return View(model);
+        }
+
+        public IActionResult Edit(int? id)
+        {
+            return View(_context.VacationTypes.FirstOrDefault(x=>x.Id==id));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+
+        public IActionResult Edit(VacationType model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.VacationTypes.Update(model);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(VacationTypes));
+            }
+            return View(model); 
+        }
+
+        public IActionResult Delete(int? id)
+        {
+            return View(_context.VacationTypes.FirstOrDefault(x => x.Id == id));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+
+        public IActionResult Delete(VacationType model)
+        {
+            if (model!=null)
+            {
+                _context.VacationTypes.Remove(model);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(VacationTypes));
+            }
+            return View(model);
+        }
+
+    }
+}

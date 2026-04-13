@@ -1,0 +1,33 @@
+﻿@model Vacation_Management.Models.VacationType
+
+@{
+    ViewData["title"] = "Edit";
+}
+
+<h4>Delete Vacation</h4>
+<h3 class=" text-danger">Are you sure you want to delete this?</h3>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="VacationName" class="control-label"></label>
+                <input asp-for="VacationName" class="form-control" />
+                <span asp-validation-for="VacationName" class="text-danger"></span>
+            </div>
+            <div class="form-group" style="color:#ffff;background-color:@Model.BackgroundColor">
+                <label asp-for="BackgroundColor" class="control-label"></label>
+                <input asp-for="BackgroundColor" class="form-control" />
+                <span asp-validation-for="BackgroundColor" class="text-danger"></span>
+            </div>
+            <div class=" form-group">
+                <input type="submit" value="Delete" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<div>
+    <a asp-action="VacationTypes">Back to List</a>
+</div>

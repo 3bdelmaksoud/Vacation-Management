@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Vacation_Management.Models.VacationType>
+
+@{
+    ViewData["Title"] = "Vacation Types";
+}
+
+<div class="row">
+    <div class="col-md-12">
+
+        <h4>Vacation Tyeps</h4>
+        <p>
+            <a asp-action="Create" class="btn btn-primary">Create New Vacation Type</a>
+        </p>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th> Id</th>
+                    <th>Vacation Name</th>
+                    <th>Background Color</th>
+                    <th>Number of Days</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td> @item.Id</td>
+                        <td>@item.VacationName</td>
+                        <td style="color:#ffff;background-color:@item.BackgroundColor">
+                            @item.BackgroundColor
+                        </td>
+                        <td>@item.NumberDays</td>
+                        <td>
+                            <a class="btn btn-info" asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                            <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+

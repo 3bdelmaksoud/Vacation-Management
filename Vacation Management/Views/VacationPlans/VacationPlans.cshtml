@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Vacation_Management.Models.RequestVacation>
+
+@{
+    ViewData["Title"] = "VacationPlans";
+}
+
+<h4>Request Vacation</h4>
+
+<div class="row">
+    <div class="col-md-12">
+
+        <p>
+            <a class="btn btn-info" asp-action="Create">Create New</a>
+        </p>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EmployeeId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.RequestDate)
+                    </th>
+                    <th>
+
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.VacationTypeId)
+                    </th>
+                    <th>
+
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Comment)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Approved)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DateApproved)
+                    </th>
+                   
+                    <th>Events</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Employee.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.RequestDate)
+                        </td>
+                        <td style="background-color:@item.VacationType.BackgroundColor;color:#ffff">
+                            @Html.DisplayFor(modelItem => item.StartDate)
+                        </td>
+                        <td style="background-color:@item.VacationType.BackgroundColor;color:#ffff">
+                            @Html.DisplayFor(modelItem => item.VacationType.VacationName)
+                        </td>
+                        <td style="background-color:@item.VacationType.BackgroundColor;color:#ffff">
+                            @Html.DisplayFor(modelItem => item.EndDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Comment)
+                        </td>
+                        <td>
+                            <input type="checkbox" style="width:25px;height:25px" disabled="disabled" @(item.Approved ? "checked" : "") />
+                        </td>
+                        
+                        
+                        <td>
+                            <a class="btn btn-info" asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                            <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
